@@ -18,7 +18,7 @@
     </form>
 
     <div class="table-responsive">
-        <table class="data-table" id="tabela-consultas">
+       <table class="data-table" id="tabela-consultas" data-admin="${session['perfilUsuario'] == 'ADMIN'}">
             <thead>
                 <tr>
                     <th>Data</th>
@@ -57,10 +57,9 @@
 </div>
 
 #{set 'moreScripts'}
-<script type="text/javascript" src="/public/javascripts/consultas.js"></script>
+<script type="text/javascript">
 $(document).ready(function() {
-	var ehAdmin = ${session['perfilUsuario'] == 'ADMIN'};
-
+	var ehAdmin = $("#tabela-consultas").attr("data-admin") === "true";
 	$("form.toolbar").submit(function(e) {
 		e.preventDefault();
 		$.ajax({
@@ -99,6 +98,5 @@ $(document).ready(function() {
 		});
 	});
 });
-
 </script>
 #{/set}
