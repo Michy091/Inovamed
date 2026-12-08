@@ -34,7 +34,7 @@ public class Seguranca extends Controller {
 			boolean consultas = "Consultas".equals(request.controller);
 			String acao = request.actionMethod;
 			boolean permitida = consultas
-				&& ("listar".equals(acao) || "detalhar".equals(acao) || "concluir".equals(acao));
+				&& ("listar".equals(acao) || "detalhar".equals(acao) || "concluir".equals(acao) || "listarAjax".equals(acao));
 			if (!permitida) {
 				forbidden("Médicos têm acesso apenas às suas consultas");
 			}

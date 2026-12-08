@@ -1,9 +1,11 @@
 package controllers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import Security.Administrador;
 import Security.Seguranca;
+import dto.ConsultaDto;
 import models.Consulta;
 import models.Medico;
 import models.Paciente;
@@ -33,29 +35,16 @@ public class Consultas extends Controller {
 	}
 
 	public static void listar(String termo) {
-	    List<Consulta> consultas = null;
-	    if (termo != null) {
-	        termo = termo.trim();
-	    }
-	    if (ehMedico() && (termo == null || termo.isEmpty())) {
-	        consultas = Consulta.find(
-	            "status != ?1 and medico.id = ?2 order by data, horario",
-	            Status.INATIVO, meuMedicoId()).fetch();
-	    } else if (ehMedico()) {
-	        consultas = Consulta.find(
-	            "status != ?1 and medico.id = ?2 and lower(paciente.nome) like ?3 order by data, horario",
-	            Status.INATIVO, meuMedicoId(), "%" + termo.toLowerCase() + "%"
-	        ).fetch();
-	    } else if (termo == null || termo.isEmpty()) {
-	        consultas = Consulta.find(
-	            "status != ?1 order by data, horario", Status.INATIVO).fetch();
-	    } else {
-	        consultas = Consulta.find(
-	            "status != ?1 and (lower(paciente.nome) like ?2 or lower(medico.nome) like ?2) order by data, horario",
-	            Status.INATIVO, "%" + termo.toLowerCase() + "%"
-	        ).fetch();
-	    }
+	    List<Consulta> consultas = consultar(termo);
 	    render(consultas, termo);
+	}
+
+	public static void listarAjax(String termo) {
+	    List<ConsultaDto> consultasDto = new ArrayList<ConsultaDto>();
+	    for (Consulta c : consultar(termo)) {
+	        consultasDto.add(new ConsultaDto(c));
+	    }
+	    renderJSON(consultasDto);
 	}
 	public static void detalhar(Long id) {
 	    Consulta consulta = Consulta.findById(id);
@@ -75,7 +64,28 @@ public class Consultas extends Controller {
 	private static Long meuMedicoId() {
 		return Long.valueOf(session.get("medicoId"));
 	}
-	
+	private static List<Consulta> consultar(String termo) {
+	    if (termo != null) {
+	        termo = termo.trim();
+	    }
+	    boolean semTermo = termo == null || termo.isEmpty();
+
+	    if (ehMedico() && semTermo) {
+	        return Consulta.find(
+	            "status != ?1 and medico.id = ?2 order by data, horario",
+	            Status.INATIVO, meuMedicoId()).fetch();
+	    } else if (ehMedico()) {
+	        return Consulta.find(
+	            "status != ?1 and medico.id = ?2 and lower(paciente.nome) like ?3 order by data, horario",
+	            Status.INATIVO, meuMedicoId(), "%" + termo.toLowerCase() + "%").fetch();
+	    } else if (semTermo) {
+	        return Consulta.find(
+	            "status != ?1 order by data, horario", Status.INATIVO).fetch();
+	    }
+	    return Consulta.find(
+	        "status != ?1 and (lower(paciente.nome) like ?2 or lower(medico.nome) like ?2) order by data, horario",
+	        Status.INATIVO, "%" + termo.toLowerCase() + "%").fetch();
+	}
 
 		public static void salvar(@Valid Consulta consulta) {
 

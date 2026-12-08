@@ -18,7 +18,7 @@
     </form>
 
     <div class="table-responsive">
-        <table class="data-table">
+        <table class="data-table" id="tabela-consultas">
             <thead>
                 <tr>
                     <th>Data</th>
@@ -55,3 +55,50 @@
         </table>
     </div>
 </div>
+
+#{set 'moreScripts'}
+<script type="text/javascript" src="/public/javascripts/consultas.js"></script>
+$(document).ready(function() {
+	var ehAdmin = ${session['perfilUsuario'] == 'ADMIN'};
+
+	$("form.toolbar").submit(function(e) {
+		e.preventDefault();
+		$.ajax({
+			type: "POST",
+			url: "@{Consultas.listarAjax}",
+			data: $(this).serialize(),
+			success: function(data) {
+				var $tbody = $("#tabela-consultas tbody");
+				$tbody.empty();
+
+				if (data.length === 0) {
+					$tbody.append('<tr><td colspan="4" class="empty">Nenhuma consulta encontrada.</td></tr>');
+					return;
+				}
+
+				$.each(data, function(i, c) {
+					var $acoes = $('<div class="row-actions">')
+						.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/detalhar?id=' + c.id).text('Detalhar'))
+						.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/editar?id=' + c.id).text('Editar'));
+
+					if (ehAdmin) {
+						$acoes.append($('<a class="btn btn-sm btn-danger">')
+							.attr('href', '/Consultas/remover?id=' + c.id).text('Remover')
+							.click(function() { return confirm('Remover esta consulta?'); }));
+					}
+
+					$tbody.append($('<tr>')
+						.append($('<td>')
+							.append($('<span class="cell-main">').text(c.data))
+							.append($('<span class="cell-sub">').text(c.horario)))
+						.append($('<td>').text(c.paciente))
+						.append($('<td>').text(c.medico))
+						.append($('<td>').append($acoes)));
+				});
+			}
+		});
+	});
+});
+
+</script>
+#{/set}

@@ -9,6 +9,7 @@ import models.Medico;
 import models.Status;
 import models.Usuario;
 import play.data.validation.Valid;
+import play.libs.Crypto;
 import play.mvc.Controller;
 import play.mvc.With;
 @With(Seguranca.class)
@@ -79,7 +80,7 @@ public class Medicos extends Controller {
 			medico.login = medico.login.trim();
 			medico.definirSenha(medico.senha);
 		}
-
+		
 		medico.save();
 		flash.success("Médico salvo com sucesso!");
 		listar(null);
