@@ -24,9 +24,7 @@
                     <th>Médico</th>
                     <th>CRM</th>
                     <th>Especialidade</th>
-                    #{if session['perfilUsuario'] == 'ADMIN'}
                     <th class="th-actions">Ações</th>
-                    #{/if}
                 </tr>
             </thead>
             <tbody>
@@ -38,14 +36,15 @@
                     </td>
                     <td>${p.crm ?: '—'}</td>
                     <td><span class="badge bg-info text-dark">${p.especialidade?.nome ?: 'Sem especialidade'}</span></td>
-                    #{if session['perfilUsuario'] == 'ADMIN'}
                     <td>
                         <div class="row-actions">
+                            <a href="@{Medicos.detalhar(p.id)}" class="btn btn-sm btn-secondary">Detalhar</a>
+                            #{if session['perfilUsuario'] == 'ADMIN'}
                             <a href="@{Medicos.editar(p.id)}" class="btn btn-sm btn-secondary">Editar</a>
-                                                       #{botaoRemover url:'/medicos/remover', id:p.id, mensagem:'Remover este médico?' /}
+                            #{botaoRemover url:'/medicos/remover', id:p.id, mensagem:'Remover este médico?' /}
+                            #{/if}
                         </div>
                     </td>
-                    #{/if}
                 </tr>
             #{/list}
             #{else}

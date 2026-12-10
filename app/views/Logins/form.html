@@ -1,32 +1,76 @@
 #{extends 'main.html' /}
-#{set title:'InovaMed - Login' /}
+#{set title:'InovaMed - Entrar' /}
+
+#{set 'moreStyles'}
+<style>.container > .alert { display: none; }</style>
+#{/set}
 
 <div class="login-shell">
 	<aside class="login-aside">
 		<span class="brand"><span class="brand-mark">+</span>InovaMed</span>
+
 		<div>
-			<h2>Pacientes, médicos e consultas em um só lugar.</h2>
-			<p>Cada usuário acessa apenas o que o seu perfil permite.</p>
+			<h2>Gestão clínica simples, do agendamento ao atendimento.</h2>
+			<ul class="login-points">
+				<li><i class="bi bi-calendar2-check"></i><span>Consultas e agenda em um só lugar</span></li>
+				<li><i class="bi bi-people"></i><span>Cadastro de pacientes, médicos e especialidades</span></li>
+				<li><i class="bi bi-shield-check"></i><span>Cada perfil vê apenas o que precisa</span></li>
+			</ul>
 		</div>
+
+		<small class="login-copy">© InovaMed</small>
 	</aside>
 
 	<div class="login-form">
 		<h1>Entrar</h1>
-		<p class="text-muted mb-4">Informe seu login e senha para acessar o sistema.</p>
+		<p class="login-lead">Use o login e a senha fornecidos pela clínica.</p>
+
+		#{if flash.error}
+			<div class="alert alert-danger login-alert" role="alert">${flash.error}</div>
+		#{/if}
+		#{if flash.success}
+			<div class="alert alert-success login-alert" role="status">${flash.success}</div>
+		#{/if}
 
 		<form action="@{Logins.logar}" method="post">
-		 #{authenticityToken /}
+			#{authenticityToken /}
+
 			<div class="mb-3">
 				<label class="form-label" for="login">Login</label>
-				<input type="text" id="login" name="login" value="${flash.login}" class="form-control" autocomplete="username" autofocus />
+				<div class="field-wrap">
+					<i class="bi bi-person"></i>
+					<input type="text" id="login" name="login" value="${flash.login}"
+					       class="form-control" autocomplete="username" autofocus required />
+				</div>
 			</div>
 
 			<div class="mb-3">
 				<label class="form-label" for="senha">Senha</label>
-				<input type="password" id="senha" name="senha" class="form-control" autocomplete="current-password" />
+				<div class="field-wrap">
+					<i class="bi bi-lock"></i>
+					<input type="password" id="senha" name="senha"
+					       class="form-control" autocomplete="current-password" required />
+					<button type="button" id="toggle-senha" class="toggle-senha" aria-label="Mostrar senha">
+						<i class="bi bi-eye"></i>
+					</button>
+				</div>
 			</div>
 
 			<button type="submit" class="btn btn-primary">Entrar</button>
 		</form>
+
+		<p class="login-help">Esqueceu a senha? Procure o administrador do sistema.</p>
 	</div>
 </div>
+
+#{set 'moreScripts'}
+<script type="text/javascript">
+document.getElementById('toggle-senha').addEventListener('click', function () {
+	var campo = document.getElementById('senha');
+	var mostrar = campo.type === 'password';
+	campo.type = mostrar ? 'text' : 'password';
+	this.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+	this.innerHTML = '<i class="bi ' + (mostrar ? 'bi-eye-slash' : 'bi-eye') + '"></i>';
+});
+</script>
+#{/set}

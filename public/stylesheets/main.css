@@ -104,7 +104,7 @@ hr {
 }
 
 /* -------------------------------------------------------------
-   3. HERO (página inicial)
+   3. HERO (não usado mais na home; mantido por compatibilidade)
    ------------------------------------------------------------- */
 .hero {
   background: var(--white);
@@ -122,7 +122,7 @@ hr {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
-    letter-spacing: 0.02em;
+  letter-spacing: 0.02em;
   color: var(--teal);
   background: var(--mint);
   padding: 0.3rem 0.9rem;
@@ -173,7 +173,7 @@ hr {
 }
 
 /* -------------------------------------------------------------
-   5. CARDS (listagens e menu de acesso rápido)
+   5. CARDS
    ------------------------------------------------------------- */
 .card {
   background-color: var(--white);
@@ -181,7 +181,7 @@ hr {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   color: var(--ink);
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .card-body {
@@ -202,7 +202,6 @@ hr {
   font-size: 0.85rem;
 }
 
-/* Cartões de acesso rápido da home */
 .quick-link-card {
   display: block;
   height: 100%;
@@ -300,7 +299,6 @@ hr {
   font-size: 0.82rem;
 }
 
-/* Botões de ação nos cards (Editar / Detalhar) — pílula com borda */
 .btn-sm.btn-secondary,
 .btn-sm.btn-primary {
   background-color: var(--bg);
@@ -315,7 +313,6 @@ hr {
   color: var(--teal-deep);
 }
 
-/* Remover — pílula com borda em tom de alerta */
 .btn-sm.btn-danger {
   background-color: var(--bg);
   border: 1.5px solid var(--line);
@@ -328,7 +325,6 @@ hr {
   color: var(--danger);
 }
 
-/* Botão principal (fora dos cards) — ex: Salvar */
 .btn-primary {
   background-color: var(--teal-deep);
   border-color: var(--teal-deep);
@@ -375,7 +371,6 @@ hr {
   color: var(--teal-deep);
 }
 
-/* Botão "Buscar" — pílula com borda */
 .btn-outline-primary {
   color: var(--teal-deep);
   border: 1.5px solid var(--line);
@@ -428,7 +423,7 @@ hr {
 .form-label {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
-    font-size: 0.85rem;
+  font-size: 0.85rem;
   color: var(--ink);
   margin-bottom: 0.4rem;
 }
@@ -441,7 +436,6 @@ form.col-md-6 {
   padding: 2rem;
 }
 
-/* Barra de busca das listagens */
 .d-flex.mb-4 > .form-control {
   border-radius: 100px 0 0 100px;
 }
@@ -452,7 +446,7 @@ form.col-md-6 {
 }
 
 /* -------------------------------------------------------------
-   10. ESTADO VAZIO (nenhum registro)
+   10. ESTADO VAZIO
    ------------------------------------------------------------- */
 .text-muted {
   color: var(--ink-soft) !important;
@@ -483,7 +477,7 @@ form.col-md-6 {
 }
 
 /* -------------------------------------------------------------
-   12. RESPONSIVO
+   12. RESPONSIVO (base)
    ------------------------------------------------------------- */
 @media (max-width: 768px) {
   .hero {
@@ -504,7 +498,6 @@ form.col-md-6 {
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-
 }
 
 /* =============================================================
@@ -708,7 +701,7 @@ form.col-md-6 {
 
 .th-actions { text-align: right !important; }
 
-/* ---- Login ---- */
+/* ---- Login (base) ---- */
 .login-shell {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -780,10 +773,11 @@ a:focus-visible,
 .container > .alert { margin-bottom: 1.5rem; }
 .container > .alert:first-child { margin-top: 1.25rem; }
 
-/* Tabelas rolam na horizontal em telas pequenas, sem quebrar o conteúdo */
+/* Tabelas rolam na horizontal em telas pequenas */
 .data-table { min-width: 560px; }
 .data-table td { white-space: nowrap; }
-/* Situação da consulta */
+
+/* ---- Situação da consulta ---- */
 .badge-situacao{
   display:inline-block;
   padding:.2rem .65rem;
@@ -795,3 +789,433 @@ a:focus-visible,
 .badge-agendada{ background:var(--mint); color:var(--teal-deep); }
 .badge-concluida{ background:#DDF3E4; color:#1E6B3A; }
 .badge-cancelada{ background:var(--danger-bg); color:var(--danger); }
+
+/* =============================================================
+   14. LOGIN (versão profissional)
+   ============================================================= */
+.login-shell {
+  grid-template-columns: 1.05fr 1fr;
+  max-width: 960px;
+  min-height: 560px;
+  margin: 6vh auto 0;
+}
+
+.login-aside {
+  position: relative;
+  padding: 2.75rem 2.5rem;
+  overflow: hidden;
+}
+
+/* cruz médica grande e discreta, ecoando a marca */
+.login-aside::before,
+.login-aside::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+.login-aside::before { width: 70px; height: 230px; right: -10px; bottom: -40px; }
+.login-aside::after  { width: 230px; height: 70px; right: -90px; bottom: 40px; }
+
+.login-aside > * { position: relative; z-index: 1; }
+
+.login-aside h2 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  max-width: 20ch;
+}
+
+.login-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.login-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+.login-points .bi {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--turquoise);
+  font-size: 1.05rem;
+}
+
+.login-copy { color: rgba(255, 255, 255, 0.55); }
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 2.75rem;
+}
+
+.login-form h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+.login-lead { color: var(--ink-soft); margin-bottom: 1.5rem; }
+.login-help { color: var(--ink-soft); font-size: 0.85rem; margin: 1.25rem 0 0; }
+.login-alert { font-size: 0.9rem; padding: 0.65rem 0.9rem; margin-bottom: 1.25rem; }
+
+/* campo com ícone e botão de mostrar senha */
+.field-wrap { position: relative; }
+
+.field-wrap > .bi {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.field-wrap .form-control { padding-left: 2.7rem; }
+
+.toggle-senha {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+.toggle-senha:hover { color: var(--teal-deep); background: var(--bg-panel); }
+.toggle-senha:focus-visible { outline: 3px solid rgba(20, 144, 127, 0.45); }
+
+@media (max-width: 720px) {
+  .login-shell { grid-template-columns: 1fr; min-height: 0; margin-top: 2vh; }
+  .login-aside { padding: 1.75rem; gap: 1.25rem; }
+  .login-aside h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+  .login-points { display: none; }
+  .login-form { padding: 2rem 1.5rem; }
+}
+
+/* =============================================================
+   15. TELA INICIAL (painel)
+   ============================================================= */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.stat-card:hover { border-color: var(--turquoise); color: inherit; }
+
+.stat-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--teal-deep);
+  font-size: 1.25rem;
+}
+
+.stat-card strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--teal-deep);
+}
+
+.stat-label { display: block; font-size: 0.85rem; color: var(--ink-soft); }
+
+.home-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.5rem;
+  background: var(--danger-bg);
+  border: 1px solid #E6C3B8;
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+.home-notice a { margin-left: auto; font-weight: 600; color: var(--danger); text-decoration: underline; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.shortcut-list { list-style: none; margin: 0; padding: 0.5rem; }
+
+.shortcut-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  color: var(--ink);
+}
+.shortcut-list a:hover { background: var(--bg-panel); color: var(--teal-deep); }
+.shortcut-list .bi { color: var(--teal); font-size: 1.1rem; }
+
+@media (max-width: 980px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================
+   16. FORMULÁRIOS, DETALHES, PAINÉIS E PÁGINAS DE ERRO
+   ============================================================= */
+
+/* ---- Formulário em painel ---- */
+.form-panel {
+  max-width: 760px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.form-panel-sm { max-width: 480px; }
+
+.form-section {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--teal-deep);
+  margin: 2rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.form-section.first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.form-hint {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  margin: -0.5rem 0 1rem;
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+}
+.field-error:empty { display: none; }
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Detalhamento ---- */
+.detail-panel {
+  max-width: 760px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-head .badge-situacao { margin-left: auto; }
+
+.detail-avatar {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--teal-deep);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.detail-head h2 {
+  font-size: 1.3rem;
+  margin: 0 0 0.1rem;
+}
+
+.detail-head span:not(.detail-avatar):not(.badge-situacao) {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.detail-item {
+  padding: 1.1rem 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-item.full { grid-column: 1 / -1; }
+
+.detail-item dt {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.15rem;
+}
+
+.detail-item dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.detail-item dd.pre {
+  font-weight: 400;
+  white-space: pre-wrap;
+}
+
+.detail-section {
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.75rem;
+  background: var(--bg);
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* ---- Painéis com título (agenda e tela inicial) ---- */
+.panel-head {
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-head h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.panel-head p {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.panel-alert { border-color: #E6C3B8; }
+.panel-alert .panel-head { background: var(--danger-bg); }
+.panel-alert .panel-head h2 { color: var(--danger); }
+
+/* ---- Páginas de erro (404, 403, 500) ---- */
+.error-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.error-card {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 2.75rem 2.25rem;
+}
+
+.error-code {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--teal);
+  margin: 1.75rem 0 0.75rem;
+}
+
+.error-card h1 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+.error-card p { color: var(--ink-soft); margin-bottom: 1.5rem; }
+.error-card .error-ref { font-size: 0.82rem; margin-top: -0.75rem; }
+
+/* ---- Ícones ---- */
+.btn .bi,
+.panel-head .bi { margin-right: 0.4rem; }
+
+@media (max-width: 720px) {
+  .form-panel { padding: 1.5rem 1.25rem; }
+  .detail-list { grid-template-columns: 1fr; }
+  .detail-item, .detail-head, .detail-footer, .detail-section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .detail-head { flex-wrap: wrap; }
+}

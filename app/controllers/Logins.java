@@ -21,7 +21,7 @@ public class Logins extends Controller{
 			session.put("usuarioNome", usuario.nome);
 			session.put("perfilUsuario", usuario.perfil.name());
 			flash.success("Login realizado com sucesso");
-			Consultas.listar(null);
+			Application.index();
 		}
 
 		// 2) médico

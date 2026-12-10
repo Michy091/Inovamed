@@ -1,49 +1,62 @@
 #{extends 'main.html' /}
 #{set title:'InovaMed - Detalhamento de Consulta' /}
 
-<h1>Detalhamento da consulta</h1>
-<hr />
-
-<div class="card col-md-8">
-	<div class="card-body">
-		<p><strong>Situação:</strong> <span class="badge-situacao ${consulta.cssSituacao()}">${consulta.rotuloSituacao()}</span></p>
-		<p><strong>Paciente:</strong> ${consulta.paciente?.nome}</p>
-		<p><strong>Médico:</strong> ${consulta.medico?.nome}</p>
-		<p><strong>Especialidade:</strong> ${consulta.medico?.especialidade?.nome ?: 'Não informado'}</p>
-		<p><strong>Data:</strong> ${consulta.data?.format('dd/MM/yyyy') ?: 'Não informada'}</p>
-		<p><strong>Horário:</strong> ${consulta.horario}</p>
-		#{if consulta.observacoes}
-		<p class="mb-1"><strong>Observações do médico:</strong></p>
-		<p style="white-space: pre-wrap;">${consulta.observacoes}</p>
-		#{/if}
-	</div>
+<div class="page-header">
+    <div>
+        <h1>Consulta</h1>
+        <p>Resumo do atendimento.</p>
+    </div>
 </div>
 
-#{if session['perfilUsuario'] == 'MEDICO' && consulta.agendada}
-<form action="@{Consultas.concluir}" method="post" class="col-md-8 mt-4">
-#{authenticityToken /}
-	<input type="hidden" name="id" value="${consulta.id}" />
-	<label class="form-label" for="observacoes">Observações do atendimento (opcional)</label>
-	<textarea id="observacoes" name="observacoes" rows="5" maxlength="2000" class="form-control"
-	          placeholder="Anotações sobre a consulta..."></textarea>
-	<button type="submit" class="btn btn-primary mt-3"
-	        onclick="return confirm('Concluir esta consulta?')">Concluir consulta</button>
-</form>
-#{/if}
+<section class="detail-panel">
+    <header class="detail-head">
+        <span class="detail-avatar"><i class="bi bi-calendar2-check"></i></span>
+        <div>
+            <h2>${consulta.data?.format('dd/MM/yyyy') ?: 'Data não informada'} às ${consulta.horario}</h2>
+            <span>${consulta.medico?.especialidade?.nome ?: 'Sem especialidade'}</span>
+        </div>
+        <span class="badge-situacao ${consulta.cssSituacao()}">${consulta.rotuloSituacao()}</span>
+    </header>
 
-<div class="d-flex gap-2 mt-3">
-	<a href="@{Consultas.listar}" class="btn btn-outline-secondary">Retornar</a>
+    <dl class="detail-list">
+        <div class="detail-item"><dt>Paciente</dt><dd>${consulta.paciente?.nome ?: 'Não informado'}</dd></div>
+        <div class="detail-item"><dt>Médico</dt><dd>${consulta.medico?.nome ?: 'Não informado'}</dd></div>
+        <div class="detail-item"><dt>Especialidade</dt><dd>${consulta.medico?.especialidade?.nome ?: 'Não informada'}</dd></div>
+        <div class="detail-item"><dt>CRM do médico</dt><dd>${consulta.medico?.crm ?: '—'}</dd></div>
+        #{if consulta.observacoes}
+        <div class="detail-item full"><dt>Observações do médico</dt><dd class="pre">${consulta.observacoes}</dd></div>
+        #{/if}
+    </dl>
 
-	#{if session['perfilUsuario'] == 'MEDICO'}
-		<a href="@{Consultas.agenda}" class="btn btn-outline-secondary">Minha agenda</a>
-	#{/if}
-	#{elseif consulta.agendada}
-		<a href="@{Consultas.editar(consulta.id)}" class="btn btn-secondary">Editar</a>
-		<form action="@{Consultas.cancelar}" method="post" class="d-inline">
-		#{authenticityToken /}
-			<input type="hidden" name="id" value="${consulta.id}" />
-			<button type="submit" class="btn btn-danger"
-			        onclick="return confirm('Cancelar esta consulta?')">Cancelar consulta</button>
-		</form>
-	#{/elseif}
-</div>
+    #{if session['perfilUsuario'] == 'MEDICO' && consulta.agendada}
+    <form action="@{Consultas.concluir}" method="post" class="detail-section">
+        #{authenticityToken /}
+        <input type="hidden" name="id" value="${consulta.id}" />
+        <label class="form-label" for="observacoes">Observações do atendimento (opcional)</label>
+        <textarea id="observacoes" name="observacoes" rows="5" maxlength="2000" class="form-control"
+                  placeholder="Anotações sobre a consulta..."></textarea>
+        <button type="submit" class="btn btn-primary mt-3"
+                onclick="return confirm('Concluir esta consulta?')">Concluir consulta</button>
+    </form>
+    #{/if}
+
+    <footer class="detail-footer">
+        <div class="detail-actions">
+            <a href="@{Consultas.listar}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i>Voltar</a>
+            #{if session['perfilUsuario'] == 'MEDICO'}
+                <a href="@{Consultas.agenda}" class="btn btn-outline-secondary">Minha agenda</a>
+            #{/if}
+        </div>
+        #{if session['perfilUsuario'] != 'MEDICO' && consulta.agendada}
+        <div class="detail-actions">
+            <a href="@{Consultas.editar(consulta.id)}" class="btn btn-secondary">Editar</a>
+            <form action="@{Consultas.cancelar}" method="post" class="d-inline">
+                #{authenticityToken /}
+                <input type="hidden" name="id" value="${consulta.id}" />
+                <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Cancelar esta consulta?')">Cancelar consulta</button>
+            </form>
+        </div>
+        #{/if}
+    </footer>
+</section>

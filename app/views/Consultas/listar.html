@@ -46,9 +46,10 @@
                             <a href="@{Consultas.detalhar(c.id)}" class="btn btn-sm btn-secondary">Detalhar</a>
                             #{if session['perfilUsuario'] != 'MEDICO' && c.agendada}
                             <a href="@{Consultas.editar(c.id)}" class="btn btn-sm btn-secondary">Editar</a>
+                            #{botaoCancelar url:'/consultas/cancelar', id:c.id, mensagem:'Cancelar esta consulta?' /}
                             #{/if}
                             #{if session['perfilUsuario'] == 'ADMIN'}
-                                                        #{botaoRemover url:'/consultas/remover', id:c.id, mensagem:'Remover esta consulta?' /}
+                            #{botaoRemover url:'/consultas/remover', id:c.id, mensagem:'Remover esta consulta?' /}
                             #{/if}
                         </div>
                     </td>
@@ -70,13 +71,13 @@ $(document).ready(function() {
 	var ehMedico = perfil === "MEDICO";
 	var token = $("#csrf-token input").val();
 
-	// remoção é POST com token (mesmo comportamento da tag botaoRemover)
-	function botaoRemover(id) {
-		var $form = $('<form method="post" class="d-inline">').attr('action', '/consultas/remover');
+	// cancelar e remover são POST com token (mesmo comportamento das tags)
+	function botaoPost(url, id, rotulo, classe, mensagem) {
+		var $form = $('<form method="post" class="d-inline">').attr('action', url);
 		$form.append($('<input type="hidden" name="authenticityToken">').val(token));
 		$form.append($('<input type="hidden" name="id">').val(id));
-		$form.append($('<button type="submit" class="btn btn-sm btn-danger">').text('Remover'));
-		$form.submit(function() { return confirm('Remover esta consulta?'); });
+		$form.append($('<button type="submit" class="btn btn-sm">').addClass(classe).text(rotulo));
+		$form.submit(function() { return confirm(mensagem); });
 		return $form;
 	}
 
@@ -101,9 +102,10 @@ $(document).ready(function() {
 
 					if (!ehMedico && c.agendada) {
 						$acoes.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/editar?id=' + c.id).text('Editar'));
+						$acoes.append(botaoPost('/consultas/cancelar', c.id, 'Cancelar', 'btn-secondary', 'Cancelar esta consulta?'));
 					}
 					if (ehAdmin) {
-						$acoes.append(botaoRemover(c.id));
+						$acoes.append(botaoPost('/consultas/remover', c.id, 'Remover', 'btn-danger', 'Remover esta consulta?'));
 					}
 
 					$tbody.append($('<tr>')

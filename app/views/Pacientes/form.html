@@ -1,83 +1,59 @@
 #{extends 'main.html' /}
+#{set title:'InovaMed - Cadastro de Paciente' /}
 
-#{set title:'Cadastro de Paciente' /}
-
-#{if p?.id}
-
-    <h1>Edição de Paciente</h1>
-
-#{/if}
-
-#{else}
-
-    <h1>Cadastro de Paciente</h1>
-
-#{/else}
-
-<hr />
-
-<form action="/pacientes/salvar" method="post" class="col-md-6">
-#{authenticityToken /} 
-    <input type="hidden" name="paciente.id" value="${p.id}" />
-
-    <div class="mb-3">
-
-        <label class="form-label">Nome</label>
-
-        <input type="text" name="paciente.nome" value="${p.nome}" placeholder="Nome" class="form-control"/>
-
-        <div class="text-danger mt-1">#{error 'paciente.nome' /}</div>
-
+<div class="page-header">
+    <div>
+        #{if p?.id}
+            <h1>Editar paciente</h1>
+            <p>Atualize os dados de ${p.nome}.</p>
+        #{/if}
+        #{else}
+            <h1>Novo paciente</h1>
+            <p>Preencha os dados para cadastrar um paciente na clínica.</p>
+        #{/else}
     </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">Email</label>
-
-        <input type="email" name="paciente.email" value="${p.email}" placeholder="Email" class="form-control"/>
-
-        <div class="text-danger mt-1">#{error 'paciente.email' /}</div>
-
-    </div>
-
-  <div class="mb-3">
-
-    <label class="form-label">CPF</label>
-
-    <input type="text"
-           name="paciente.cpf"
-           value="${p.cpf}"
-           placeholder="000.000.000-00"
-           maxlength="14"
-           pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
-           title="Use o formato 000.000.000-00"
-           required
-           class="form-control"/>
-
-    <div class="text-danger mt-1">#{error 'paciente.cpf' /}</div>
-
 </div>
 
-    <div class="mb-3">
+<form action="/pacientes/salvar" method="post" class="form-panel">
+    #{authenticityToken /}
+    <input type="hidden" name="paciente.id" value="${p.id}" />
 
-        <label class="form-label">Telefone</label>
-
-        <input type="text" name="paciente.telefone" value="${p.telefone}" placeholder="(84) 99999-9999" class="form-control"/>
-
+    <div class="form-section first">Dados pessoais</div>
+    <div class="row g-3">
+        <div class="col-12">
+            <label class="form-label" for="p-nome">Nome completo</label>
+            <input type="text" id="p-nome" name="paciente.nome" value="${p.nome}" placeholder="Nome do paciente" class="form-control" required />
+            <div class="field-error">#{error 'paciente.nome' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="p-cpf">CPF</label>
+            <input type="text" id="p-cpf" name="paciente.cpf" value="${p.cpf}" placeholder="000.000.000-00"
+                   maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" title="Use o formato 000.000.000-00"
+                   inputmode="numeric" required class="form-control" />
+            <div class="field-error">#{error 'paciente.cpf' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="p-nasc">Data de nascimento</label>
+            <input type="date" id="p-nasc" name="paciente.nascimento" value="${p.nascimento?.format('yyyy-MM-dd')}" class="form-control" />
+            <div class="field-error">#{error 'paciente.nascimento' /}</div>
+        </div>
     </div>
 
-    <div class="mb-3">
-
-        <label class="form-label">Data de Nascimento</label>
-
-        <input type="date" name="paciente.nascimento" value="${p.nascimento?.format('yyyy-MM-dd')}" class="form-control"/>
-
-        <div class="text-danger mt-1">#{error 'paciente.nascimento' /}</div>
-
+    <div class="form-section">Contato</div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label" for="p-email">E-mail</label>
+            <input type="email" id="p-email" name="paciente.email" value="${p.email}" placeholder="nome@email.com" class="form-control" />
+            <div class="field-error">#{error 'paciente.email' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="p-tel">Telefone</label>
+            <input type="text" id="p-tel" name="paciente.telefone" value="${p.telefone}" placeholder="(84) 99999-9999" inputmode="tel" class="form-control" />
+        </div>
     </div>
 
-    <button type="submit" class="btn btn-primary">Salvar</button>
-
-    <a href="@{Pacientes.listar}" class="btn btn-outline-secondary">Cancelar</a>
-
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Salvar paciente</button>
+        <a href="@{Pacientes.listar}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
 </form>

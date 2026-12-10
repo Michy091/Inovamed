@@ -1,117 +1,72 @@
 #{extends 'main.html' /}
+#{set title:'InovaMed - Cadastro de Consulta' /}
 
-#{set title:'Cadastro de Consulta' /}
+<div class="page-header">
+    <div>
+        #{if c?.id}
+            <h1>Editar consulta</h1>
+            <p>Altere o paciente, o médico ou o horário do atendimento.</p>
+        #{/if}
+        #{else}
+            <h1>Nova consulta</h1>
+            <p>Escolha paciente e médico, depois defina data e horário.</p>
+        #{/else}
+    </div>
+</div>
 
-#{if c?.id}
-
-    <h1>Edição de Consulta</h1>
-
-#{/if}
-
-#{else}
-
-    <h1>Cadastro de Consulta</h1>
-
-#{/else}
-
-<hr />
-
-<form action="/consultas/salvar" method="post" class="col-md-6">
- #{authenticityToken /}
+<form action="/consultas/salvar" method="post" class="form-panel">
+    #{authenticityToken /}
     <input type="hidden" name="consulta.id" value="${c.id}" />
 
-    <div class="mb-3">
-
-        <label class="form-label">Paciente</label>
-
-        <select name="consulta.paciente.id" class="form-select">
-            <option value="">Selecione o paciente...</option>
-            #{list items:pacientes, as:'p'}
-
-                <option value="${p.id}" ${p.id == c.paciente?.id ? 'selected' : ''}>
-
-                    ${p.nome}
-
-                </option>
-
-            #{/list}
-
-        </select>
-
-        #{ifError 'consulta.paciente'}
-            <div class="text-danger mt-1">
-                #{error 'consulta.paciente' /}
-            </div>
-        #{/ifError}
-
+    <div class="form-section first">Participantes</div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label" for="c-pac">Paciente</label>
+            <select id="c-pac" name="consulta.paciente.id" class="form-select">
+                <option value="">Selecione o paciente...</option>
+                #{list items:pacientes, as:'p'}
+                    <option value="${p.id}" ${p.id == c.paciente?.id ? 'selected' : ''}>${p.nome}</option>
+                #{/list}
+            </select>
+            #{ifError 'consulta.paciente'}
+                <div class="field-error">#{error 'consulta.paciente' /}</div>
+            #{/ifError}
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="c-med">Médico</label>
+            <select id="c-med" name="consulta.medico.id" class="form-select">
+                <option value="">Selecione o médico...</option>
+                #{list items:medicos, as:'m'}
+                    <option value="${m.id}" ${m.id == c.medico?.id ? 'selected' : ''}>${m.nome} ${m.especialidade?.nome ? '- ' + m.especialidade.nome : ''}</option>
+                #{/list}
+            </select>
+            #{ifError 'consulta.medico'}
+                <div class="field-error">#{error 'consulta.medico' /}</div>
+            #{/ifError}
+        </div>
     </div>
 
-    <div class="mb-3">
-
-        <label class="form-label">Médico</label>
-
-        <select name="consulta.medico.id" class="form-select">
-                       <option value="">Selecione o médico...</option>
-            #{list items:medicos, as:'m'}
-
-                <option value="${m.id}" ${m.id == c.medico?.id ? 'selected' : ''}>
-
-                    ${m.nome} ${m.especialidade?.nome ? '- ' + m.especialidade.nome : ''}
-
-                </option>
-
-            #{/list}
-
-        </select>
-
-        #{ifError 'consulta.medico'}
-            <div class="text-danger mt-1">
-                #{error 'consulta.medico' /}
-            </div>
-        #{/ifError}
-
+    <div class="form-section">Data e horário</div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label" for="c-data">Data</label>
+            <input type="text" id="c-data" name="consulta.data" value="${c.data?.format('dd/MM/yyyy')}"
+                   placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" class="form-control" />
+            #{ifError 'consulta.data'}
+                <div class="field-error">#{error 'consulta.data' /}</div>
+            #{/ifError}
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="c-hor">Horário</label>
+            <input type="time" id="c-hor" name="consulta.horario" value="${c.horario}" class="form-control" />
+            #{ifError 'consulta.horario'}
+                <div class="field-error">#{error 'consulta.horario' /}</div>
+            #{/ifError}
+        </div>
     </div>
 
-    <div class="mb-3">
-
-        <label class="form-label">Data</label>
-
-        <input type="text"
-               name="consulta.data"
-               value="${c.data?.format('dd/MM/yyyy')}"
-               placeholder="dd/mm/aaaa"
-               class="form-control"/>
-
-        #{ifError 'consulta.data'}
-            <div class="text-danger mt-1">
-                #{error 'consulta.data' /}
-            </div>
-        #{/ifError}
-
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Salvar consulta</button>
+        <a href="@{Consultas.listar}" class="btn btn-outline-secondary">Cancelar</a>
     </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">Horário</label>
-
-        <input type="text"
-               name="consulta.horario"
-               value="${c.horario}"
-               placeholder="hh:mm"
-               class="form-control"/>
-
-        #{ifError 'consulta.horario'}
-            <div class="text-danger mt-1">
-                #{error 'consulta.horario' /}
-            </div>
-        #{/ifError}
-
-    </div>
-
-    <button type="submit" class="btn btn-primary">Salvar</button>
-
-    <a href="@{Consultas.listar}" class="btn btn-outline-secondary">
-        Cancelar
-    </a>
-
 </form>

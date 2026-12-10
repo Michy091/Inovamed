@@ -1,43 +1,94 @@
 #{extends 'main.html' /}
-#{set title:'Clínica - Início' /}
+#{set title:'InovaMed - Início' /}
 
-<section class="hero">
-    <span class="hero-eyebrow">Sistema de Gestão Clínica</span>
-    <h1>Gerencie sua clínica com eficiência e praticidade.</h1>
-    <p>Centralize o cadastro de pacientes, médicos, especialidades e consultas em uma única plataforma, proporcionando mais organização, agilidade e qualidade no atendimento.</p>
-    <a href="@{Consultas.form}" class="btn btn-light">+ Nova consulta</a>
-</section>
+<div class="page-header">
+    <div>
+        <h1>${saudacao}, ${session['usuarioNome']}.</h1>
+        <p>${dataHoje}</p>
+    </div>
+    <a href="@{Consultas.form}" class="btn btn-primary"><i class="bi bi-plus-lg"></i>Nova consulta</a>
+</div>
 
-<h2 class="section-title">Acesso rápido</h2>
-<p class="section-subtitle">Selecione um módulo para cadastrar, consultar ou gerenciar as informações da clínica.</p>
+#{if consultasAtrasadas > 0}
+<div class="home-notice" role="status">
+    <i class="bi bi-exclamation-circle"></i>
+    <span>Há <strong>${consultasAtrasadas}</strong> consulta(s) de dias anteriores ainda agendadas, sem conclusão.</span>
+    <a href="@{Consultas.listar}">Ver consultas</a>
+</div>
+#{/if}
 
-<div class="row g-3">
-    <div class="col-md-6 col-lg-3">
-        <a href="@{Pacientes.listar}" class="quick-link-card">
-            <div class="quick-link-icon">👤</div>
-            <h3>Pacientes</h3>
-            <p>Cadastre e gerencie os pacientes da clínica.</p>
-        </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-        <a href="@{Consultas.listar}" class="quick-link-card">
-            <div class="quick-link-icon">🗓️</div>
-            <h3>Consultas</h3>
-            <p>Agende, edite e acompanhe as consultas marcadas.</p>
-        </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-        <a href="@{Medicos.listar}" class="quick-link-card">
-            <div class="quick-link-icon">🩺</div>
-            <h3>Médicos</h3>
-            <p>Mantenha o corpo clínico sempre atualizado.</p>
-        </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-        <a href="@{Especialidades.listar}" class="quick-link-card">
-            <div class="quick-link-icon">🏷️</div>
-            <h3>Especialidades</h3>
-            <p>Organize as especialidades oferecidas.</p>
-        </a>
-    </div>
+<div class="stat-grid">
+    <a href="@{Consultas.listar}" class="stat-card">
+        <span class="stat-icon"><i class="bi bi-calendar-day"></i></span>
+        <div><strong>${consultasHoje}</strong><span class="stat-label">Consultas hoje</span></div>
+    </a>
+    <a href="@{Consultas.listar}" class="stat-card">
+        <span class="stat-icon"><i class="bi bi-calendar2-check"></i></span>
+        <div><strong>${totalAgendadas}</strong><span class="stat-label">Agendadas</span></div>
+    </a>
+    <a href="@{Pacientes.listar}" class="stat-card">
+        <span class="stat-icon"><i class="bi bi-people"></i></span>
+        <div><strong>${totalPacientes}</strong><span class="stat-label">Pacientes</span></div>
+    </a>
+    <a href="@{Medicos.listar}" class="stat-card">
+        <span class="stat-icon"><i class="bi bi-heart-pulse"></i></span>
+        <div><strong>${totalMedicos}</strong><span class="stat-label">Médicos</span></div>
+    </a>
+</div>
+
+<div class="home-grid">
+    <section class="data-panel">
+        <header class="panel-head">
+            <h2><i class="bi bi-clock-history"></i>Próximas consultas</h2>
+            <p>As seis consultas agendadas mais próximas.</p>
+        </header>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th class="th-actions">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                #{list items:proximas, as:'c'}
+                    <tr>
+                        <td>
+                            <span class="cell-main">${c.data?.format('dd/MM/yyyy') ?: 'Não informada'}</span>
+                            <span class="cell-sub">${c.horario}</span>
+                        </td>
+                        <td>${c.paciente?.nome ?: 'Não informado'}</td>
+                        <td>${c.medico?.nome ?: 'Não informado'}</td>
+                        <td>
+                            <div class="row-actions">
+                                <a href="@{Consultas.detalhar(c.id)}" class="btn btn-sm btn-secondary">Detalhar</a>
+                            </div>
+                        </td>
+                    </tr>
+                #{/list}
+                #{else}
+                    <tr><td colspan="4" class="empty">Nenhuma consulta agendada.</td></tr>
+                #{/else}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="data-panel">
+        <header class="panel-head">
+            <h2><i class="bi bi-lightning-charge"></i>Atalhos</h2>
+        </header>
+        <ul class="shortcut-list">
+            <li><a href="@{Consultas.form}"><i class="bi bi-calendar-plus"></i>Agendar consulta</a></li>
+            <li><a href="@{Pacientes.form}"><i class="bi bi-person-plus"></i>Cadastrar paciente</a></li>
+            <li><a href="@{Pacientes.listar}"><i class="bi bi-people"></i>Ver pacientes</a></li>
+            <li><a href="@{Medicos.listar}"><i class="bi bi-heart-pulse"></i>Ver médicos</a></li>
+            <li><a href="@{Especialidades.listar}"><i class="bi bi-tags"></i>Ver especialidades</a></li>
+            #{if session['perfilUsuario'] == 'ADMIN'}
+            <li><a href="@{Medicos.form}"><i class="bi bi-person-badge"></i>Cadastrar médico</a></li>
+            #{/if}
+        </ul>
+    </section>
 </div>

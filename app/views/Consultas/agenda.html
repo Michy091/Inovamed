@@ -9,19 +9,25 @@
 </div>
 
 #{if pendentes}
-<div class="data-panel mb-4">
-    <h2 class="section-title">Pendentes de conclusão</h2>
-    <p class="section-subtitle">Consultas de dias anteriores que ainda não foram concluídas.</p>
+<section class="data-panel panel-alert mb-4">
+    <header class="panel-head">
+        <h2><i class="bi bi-exclamation-circle"></i>Pendentes de conclusão</h2>
+        <p>Consultas de dias anteriores que ainda não foram concluídas.</p>
+    </header>
     #{tabelaConsultas consultas:pendentes, vazio:'Nenhuma consulta pendente.' /}
-</div>
+</section>
 #{/if}
 
-<div class="data-panel mb-4">
-    <h2 class="section-title">Hoje</h2>
+<section class="data-panel mb-4">
+    <header class="panel-head">
+        <h2><i class="bi bi-calendar-day"></i>Hoje</h2>
+    </header>
     #{tabelaConsultas consultas:consultasHoje, vazio:'Nenhuma consulta agendada para hoje.' /}
-</div>
+</section>
 
-<div class="data-panel">
-    <h2 class="section-title">Próximas consultas</h2>
+<section class="data-panel">
+    <header class="panel-head">
+        <h2><i class="bi bi-calendar-week"></i>Próximas consultas</h2>
+    </header>
     #{tabelaConsultas consultas:proximas, vazio:'Nenhuma consulta futura agendada.' /}
-</div>
+</section>

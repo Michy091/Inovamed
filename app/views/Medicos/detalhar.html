@@ -1,16 +1,37 @@
 #{extends 'main.html' /}
-#{set title:'Detalhamento de Médicos' /}
+#{set title:'InovaMed - Detalhamento de Médico' /}
 
-<h1>Detalhamento</h1>
-<hr />
-
-<div class="card col-md-6">
-	<div class="card-body">
-		<p><strong>Nome:</strong> ${medico.nome}</p>
-		<p><strong>Email:</strong> ${medico.email}</p>
-		<p><strong>Nascimento:</strong> ${medico.nascimento?.format('dd/MM/yyyy') ?: 'Não informado'}</p>
-		<p><strong>Especialidade:</strong> ${medico.especialidade?.nome ?: 'Não informado'}</p>
-	</div>
+<div class="page-header">
+    <div>
+        <h1>Médico</h1>
+        <p>Informações do profissional.</p>
+    </div>
 </div>
 
-<a href="@{Medicos.listar}" class="btn btn-primary mt-3">Retornar</a>
+<section class="detail-panel">
+    <header class="detail-head">
+        <span class="detail-avatar">${medico.nome?.substring(0, 1)}</span>
+        <div>
+            <h2>${medico.nome}</h2>
+            <span>${medico.especialidade?.nome ?: 'Sem especialidade'}</span>
+        </div>
+    </header>
+
+    <dl class="detail-list">
+        <div class="detail-item"><dt>CRM</dt><dd>${medico.crm ?: '—'}</dd></div>
+        <div class="detail-item"><dt>Especialidade</dt><dd>${medico.especialidade?.nome ?: 'Não informada'}</dd></div>
+        <div class="detail-item"><dt>E-mail</dt><dd>${medico.email ?: '—'}</dd></div>
+        <div class="detail-item"><dt>Data de nascimento</dt><dd>${medico.nascimento?.format('dd/MM/yyyy') ?: 'Não informada'}</dd></div>
+    </dl>
+
+    <footer class="detail-footer">
+        <div class="detail-actions">
+            <a href="@{Medicos.listar}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i>Voltar</a>
+        </div>
+        #{if session['perfilUsuario'] == 'ADMIN'}
+        <div class="detail-actions">
+            <a href="@{Medicos.editar(medico.id)}" class="btn btn-primary">Editar médico</a>
+        </div>
+        #{/if}
+    </footer>
+</section>

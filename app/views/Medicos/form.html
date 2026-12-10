@@ -1,115 +1,80 @@
 #{extends 'main.html' /}
+#{set title:'InovaMed - Cadastro de Médico' /}
 
-#{set title:'Cadastro de Médico' /}
-
-#{if p?.id}
-
-    <h1>Edição de Médico</h1>
-
-#{/if}
-
-#{else}
-
-    <h1>Cadastro de Médico</h1>
-
-#{/else}
-
-<hr />
-
-<form action="/medicos/salvar" method="post" class="col-md-6">
-#{authenticityToken /} 
-    <input type="hidden" name="medico.id" value="${p.id}" />
-
-    <div class="mb-3">
-
-        <label class="form-label">Nome</label>
-
-        <input type="text" name="medico.nome" value="${p.nome}" placeholder="Nome" class="form-control"/>
-
-        <div class="text-danger mt-1">#{error 'medico.nome' /}</div>
-
+<div class="page-header">
+    <div>
+        #{if p?.id}
+            <h1>Editar médico</h1>
+            <p>Atualize os dados de ${p.nome}.</p>
+        #{/if}
+        #{else}
+            <h1>Novo médico</h1>
+            <p>Cadastre um profissional e defina o acesso dele ao sistema.</p>
+        #{/else}
     </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">Email</label>
-
-        <input type="email" name="medico.email" value="${p.email}" placeholder="Email" class="form-control"/>
-
-        <div class="text-danger mt-1">#{error 'medico.email' /}</div>
-
-    </div>
-
-    <div class="mb-3">
-
-        <label class="form-label">Data de Nascimento</label>
-
-        <input type="date"
-               name="medico.nascimento"
-               value="${p.nascimento?.format('yyyy-MM-dd')}"
-               class="form-control"/>
-
-        <div class="text-danger mt-1">#{error 'medico.nascimento' /}</div>
-
-    </div>
-
-<div class="mb-3">
-
-    <label class="form-label">CRM</label>
-
-    <input type="text"
-           name="medico.crm"
-           value="${p.crm}"
-           placeholder="123456/RN"
-           maxlength="9"
-           pattern="\d{4,6}/[A-Za-z]{2}"
-           title="Use o formato 123456/RN"
-           required
-           class="form-control"/>
-
-    <div class="text-danger mt-1">#{error 'medico.crm' /}</div>
-
 </div>
 
-    <div class="mb-3">
+<form action="/medicos/salvar" method="post" class="form-panel">
+    #{authenticityToken /}
+    <input type="hidden" name="medico.id" value="${p.id}" />
 
-        <label class="form-label">Especialidade</label>
-
-        <select name="medico.especialidade.id" class="form-select">
-
-            #{list items:especialidades, as:'d'}
-
-                <option value="${d.id}" ${d.id == p.especialidade?.id ? 'selected' : ''}>
-
-                    ${d.nome}
-
-                </option>
-
-            #{/list}
-
-        </select>
-
+    <div class="form-section first">Dados profissionais</div>
+    <div class="row g-3">
+        <div class="col-12">
+            <label class="form-label" for="m-nome">Nome completo</label>
+            <input type="text" id="m-nome" name="medico.nome" value="${p.nome}" placeholder="Nome do médico" class="form-control" required />
+            <div class="field-error">#{error 'medico.nome' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="m-crm">CRM</label>
+            <input type="text" id="m-crm" name="medico.crm" value="${p.crm}" placeholder="123456/RN"
+                   maxlength="9" pattern="\d{4,6}/[A-Z]{2}" title="Use o formato 123456/RN (UF em maiúsculas)"
+                   oninput="this.value = this.value.toUpperCase()" required class="form-control" />
+            <div class="field-error">#{error 'medico.crm' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="m-esp">Especialidade</label>
+            <select id="m-esp" name="medico.especialidade.id" class="form-select">
+                #{list items:especialidades, as:'d'}
+                    <option value="${d.id}" ${d.id == p.especialidade?.id ? 'selected' : ''}>${d.nome}</option>
+                #{/list}
+            </select>
+        </div>
     </div>
-    
+
+    <div class="form-section">Dados pessoais</div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label" for="m-email">E-mail</label>
+            <input type="email" id="m-email" name="medico.email" value="${p.email}" placeholder="nome@inovamed.com" class="form-control" />
+            <div class="field-error">#{error 'medico.email' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="m-nasc">Data de nascimento</label>
+            <input type="date" id="m-nasc" name="medico.nascimento" value="${p.nascimento?.format('yyyy-MM-dd')}" class="form-control" />
+            <div class="field-error">#{error 'medico.nascimento' /}</div>
+        </div>
+    </div>
+
     #{if !p.id}
-    <hr />
-    <p class="text-muted">Dados de acesso ao sistema</p>
-
-    <div class="mb-3">
-        <label class="form-label">Login</label>
-        <input type="text" name="medico.login" value="${p.login}" class="form-control" autocomplete="off"/>
-        <div class="text-danger mt-1">#{error 'medico.login' /}</div>
+    <div class="form-section">Acesso ao sistema</div>
+    <p class="form-hint">O médico entra com esse login e só enxerga as próprias consultas.</p>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label" for="m-login">Login</label>
+            <input type="text" id="m-login" name="medico.login" value="${p.login}" class="form-control" autocomplete="off" />
+            <div class="field-error">#{error 'medico.login' /}</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="m-senha">Senha</label>
+            <input type="password" id="m-senha" name="medico.senha" class="form-control" autocomplete="new-password" />
+            <div class="field-error">#{error 'medico.senha' /}</div>
+        </div>
     </div>
+    #{/if}
 
-    <div class="mb-3">
-        <label class="form-label">Senha</label>
-        <input type="password" name="medico.senha" class="form-control" autocomplete="new-password"/>
-        <div class="text-danger mt-1">#{error 'medico.senha' /}</div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Salvar médico</button>
+        <a href="@{Medicos.listar}" class="btn btn-outline-secondary">Cancelar</a>
     </div>
-#{/if}
-
-    <button type="submit" class="btn btn-primary">Salvar</button>
-
-    <a href="@{Medicos.listar}" class="btn btn-outline-secondary">Cancelar</a>
-
 </form>

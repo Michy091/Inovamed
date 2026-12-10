@@ -1,17 +1,35 @@
 #{extends 'main.html' /}
-#{set title:'Detalhamento de Paciente' /}
+#{set title:'InovaMed - Detalhamento de Paciente' /}
 
-<h1>Detalhamento</h1>
-<hr />
-
-<div class="card col-md-6">
-	<div class="card-body">
-		<p><strong>Paciente:</strong> ${paciente.nome}</p>
-		<p><strong>Email:</strong> ${paciente.email}</p>
-		<p><strong>Data de Nascimento:</strong> ${paciente.nascimento}</p>
-		<p><strong>Cpf:</strong> ${paciente.cpf}</p>
-		<p><strong>Telefone:</strong> ${paciente.telefone}</p>
-	</div>
+<div class="page-header">
+    <div>
+        <h1>Paciente</h1>
+        <p>Informações cadastrais.</p>
+    </div>
 </div>
 
-<a href="@{Pacientes.listar}" class="btn btn-primary mt-3">Retornar</a>
+<section class="detail-panel">
+    <header class="detail-head">
+        <span class="detail-avatar">${paciente.nome?.substring(0, 1)}</span>
+        <div>
+            <h2>${paciente.nome}</h2>
+            <span>${paciente.email ?: 'E-mail não informado'}</span>
+        </div>
+    </header>
+
+    <dl class="detail-list">
+        <div class="detail-item"><dt>CPF</dt><dd>${paciente.cpf ?: '—'}</dd></div>
+        <div class="detail-item"><dt>Data de nascimento</dt><dd>${paciente.nascimento?.format('dd/MM/yyyy') ?: 'Não informada'}</dd></div>
+        <div class="detail-item"><dt>Telefone</dt><dd>${paciente.telefone ?: '—'}</dd></div>
+        <div class="detail-item"><dt>E-mail</dt><dd>${paciente.email ?: '—'}</dd></div>
+    </dl>
+
+    <footer class="detail-footer">
+        <div class="detail-actions">
+            <a href="@{Pacientes.listar}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i>Voltar</a>
+        </div>
+        <div class="detail-actions">
+            <a href="@{Pacientes.editar(paciente.id)}" class="btn btn-primary">Editar paciente</a>
+        </div>
+    </footer>
+</section>
