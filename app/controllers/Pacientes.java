@@ -16,9 +16,11 @@ public class Pacientes extends Controller {
 		Paciente p = new Paciente();
 		render(p);
 	}
-
 	public static void editar(Long id) {
 		Paciente p = Paciente.findById(id);
+		if (p == null) {
+			notFound("Paciente não encontrado");
+		}
 		renderTemplate("Pacientes/form.html", p);
 	}
 
@@ -40,6 +42,9 @@ public class Pacientes extends Controller {
 
 	public static void detalhar(Long id) {
 		Paciente paciente = Paciente.findById(id);
+		if (paciente == null) {
+			notFound("Paciente não encontrado");
+		}
 		render(paciente);
 	}
 
@@ -58,6 +63,10 @@ public class Pacientes extends Controller {
 	@Administrador
 	public static void remover(Long id) {
 		Paciente p = Paciente.findById(id);
+		if (p == null) {
+			flash.error("Paciente não encontrado.");
+			listar(null);
+		}
 		p.status = Status.INATIVO;
 		p.save();
 		flash.success("Paciente removido com sucesso!");

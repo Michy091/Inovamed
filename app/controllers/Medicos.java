@@ -25,11 +25,16 @@ public class Medicos extends Controller {
 
 	@Administrador
 	public static void editar(Long id) {
-	    Medico p = Medico.findById(id);
-	    List<Especialidade> especialidades = Especialidade.find(
-	        "status != ?1 order by nome", Status.INATIVO).fetch();
-	    renderTemplate("Medicos/form.html", p, especialidades);
+		Medico p = Medico.findById(id);
+		if (p == null) {
+			notFound("Médico não encontrado");
+		}
+		List<Especialidade> especialidades = Especialidade.find(
+			"status != ?1 order by nome", Status.INATIVO).fetch();
+		renderTemplate("Medicos/form.html", p, especialidades);
 	}
+
+
 
 	public static void listar(String termo) {
 	    List<Medico> medicos = null;
@@ -49,6 +54,9 @@ public class Medicos extends Controller {
 	
 	public static void detalhar(Long id) {
 		Medico medico = Medico.findById(id);
+		if (medico == null) {
+			notFound("Médico não encontrado");
+		}
 		render(medico);
 	}
 	@Administrador
@@ -88,9 +96,12 @@ public class Medicos extends Controller {
 	@Administrador
 	public static void remover(Long id) {
 		Medico me = Medico.findById(id);
+		if (me == null) {
+			flash.error("Médico não encontrado.");
+			listar(null);
+		}
 		me.status = Status.INATIVO;
 		me.save();
-		
 		flash.success("Médico removido com sucesso!");
 		listar(null);
 	}

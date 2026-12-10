@@ -1,18 +1,16 @@
 package controllers;
 
-import play.*;
-import play.mvc.*;
+import Security.Seguranca;
+import play.mvc.Controller;
+import play.mvc.With;
 
-import java.util.*;
-
-import models.*;
-
+@With(Seguranca.class)
 public class Application extends Controller {
 
 	public static void index() {
-	    if ("MEDICO".equals(session.get("perfilUsuario"))) {
-	        Consultas.listar(null);
-	    }
-	    render();
+		if ("MEDICO".equals(session.get("perfilUsuario"))) {
+			Consultas.agenda();
+		}
+		render();
 	}
 }

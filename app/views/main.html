@@ -23,11 +23,15 @@
                     #{if session['perfilUsuario'] != 'MEDICO'}
                     <a href="@{Pacientes.listar}" class="${request.controller == 'Pacientes' ? 'active' : ''}">Pacientes</a>
                     #{/if}
-                    <a href="@{Consultas.listar}" class="${request.controller == 'Consultas' ? 'active' : ''}">Consultas</a>
+                    #{if session['perfilUsuario'] == 'MEDICO'}
+                    <a href="@{Consultas.agenda}" class="${request.action == 'Consultas.agenda' ? 'active' : ''}">Minha agenda</a>
+                    #{/if}
+                    <a href="@{Consultas.listar}" class="${request.controller == 'Consultas' && request.actionMethod != 'agenda' ? 'active' : ''}">Consultas</a>
                     #{if session['perfilUsuario'] != 'MEDICO'}
                     <a href="@{Medicos.listar}" class="${request.controller == 'Medicos' ? 'active' : ''}">Médicos</a>
                     <a href="@{Especialidades.listar}" class="${request.controller == 'Especialidades' ? 'active' : ''}">Especialidades</a>
                     #{/if}
+                    
                 </div>
 
                 <div class="user-chip">

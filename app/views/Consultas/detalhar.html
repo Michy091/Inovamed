@@ -1,17 +1,47 @@
 #{extends 'main.html' /}
-#{set title:'Detalhamento de Consulta' /}
+#{set title:'InovaMed - Detalhamento de Consulta' /}
 
-<h1>Detalhamento</h1>
+<h1>Detalhamento da consulta</h1>
 <hr />
 
-<div class="card col-md-6">
+<div class="card col-md-8">
 	<div class="card-body">
+		<p><strong>Situação:</strong> <span class="badge-situacao ${consulta.cssSituacao()}">${consulta.rotuloSituacao()}</span></p>
 		<p><strong>Paciente:</strong> ${consulta.paciente?.nome}</p>
 		<p><strong>Médico:</strong> ${consulta.medico?.nome}</p>
 		<p><strong>Especialidade:</strong> ${consulta.medico?.especialidade?.nome ?: 'Não informado'}</p>
 		<p><strong>Data:</strong> ${consulta.data?.format('dd/MM/yyyy') ?: 'Não informada'}</p>
 		<p><strong>Horário:</strong> ${consulta.horario}</p>
+		#{if consulta.observacoes}
+		<p class="mb-1"><strong>Observações do médico:</strong></p>
+		<p style="white-space: pre-wrap;">${consulta.observacoes}</p>
+		#{/if}
 	</div>
 </div>
 
-<a href="@{Consultas.listar}" class="btn btn-primary mt-3">Retornar</a>
+#{if session['perfilUsuario'] == 'MEDICO' && consulta.agendada}
+<form action="@{Consultas.concluir}" method="post" class="col-md-8 mt-4">
+	<input type="hidden" name="id" value="${consulta.id}" />
+	<label class="form-label" for="observacoes">Observações do atendimento (opcional)</label>
+	<textarea id="observacoes" name="observacoes" rows="5" maxlength="2000" class="form-control"
+	          placeholder="Anotações sobre a consulta..."></textarea>
+	<button type="submit" class="btn btn-primary mt-3"
+	        onclick="return confirm('Concluir esta consulta?')">Concluir consulta</button>
+</form>
+#{/if}
+
+<div class="d-flex gap-2 mt-3">
+	<a href="@{Consultas.listar}" class="btn btn-outline-secondary">Retornar</a>
+
+	#{if session['perfilUsuario'] == 'MEDICO'}
+		<a href="@{Consultas.agenda}" class="btn btn-outline-secondary">Minha agenda</a>
+	#{/if}
+	#{elseif consulta.agendada}
+		<a href="@{Consultas.editar(consulta.id)}" class="btn btn-secondary">Editar</a>
+		<form action="@{Consultas.cancelar}" method="post" class="d-inline">
+			<input type="hidden" name="id" value="${consulta.id}" />
+			<button type="submit" class="btn btn-danger"
+			        onclick="return confirm('Cancelar esta consulta?')">Cancelar consulta</button>
+		</form>
+	#{/elseif}
+</div>

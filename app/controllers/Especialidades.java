@@ -17,11 +17,15 @@ public class Especialidades extends Controller {
 		Especialidade d = new Especialidade();
 		render(d);
 	}
-@Administrador
+	@Administrador
 	public static void editar(Long id) {
 		Especialidade d = Especialidade.findById(id);
+		if (d == null) {
+			notFound("Especialidade não encontrada");
+		}
 		renderTemplate("Especialidades/form.html", d);
 	}
+
 
 	public static void listar(String termo) {
 		List<Especialidade> especialidades = null;
@@ -54,11 +58,14 @@ termo = termo.trim();
 	@Administrador
 	public static void remover(Long id) {
 		Especialidade d = Especialidade.findById(id);
+		if (d == null) {
+			flash.error("Especialidade não encontrada.");
+			listar(null);
+		}
 		d.status = Status.INATIVO;
 		d.save();
 		flash.success("Especialidade removida com sucesso!");
 		listar(null);
-		return;
 	}
 	}
 

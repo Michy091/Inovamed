@@ -1,29 +1,32 @@
 #{extends 'main.html' /}
-#{set title:'Listagem de Consultas' /}
+#{set title:'InovaMed - Consultas' /}
 
 <div class="page-header">
     <div>
         <h1>Consultas</h1>
         <p>Acompanhe as consultas agendadas, em ordem de data e horário.</p>
     </div>
+    #{if session['perfilUsuario'] != 'MEDICO'}
     <a href="@{Consultas.form}" class="btn btn-primary">Nova consulta</a>
+    #{/if}
 </div>
 
 <div class="data-panel">
     <form action="@{Consultas.listar}" class="toolbar" role="search">
         <input type="search" name="termo" value="${termo}"
-       placeholder="${session['perfilUsuario'] == 'MEDICO' ? 'Buscar por paciente' : 'Buscar por paciente ou médico'}"
-       class="form-control" />
+               placeholder="${session['perfilUsuario'] == 'MEDICO' ? 'Buscar por paciente' : 'Buscar por paciente ou médico'}"
+               class="form-control" />
         <button type="submit" class="btn btn-outline-primary">Buscar</button>
     </form>
 
     <div class="table-responsive">
-       <table class="data-table" id="tabela-consultas" data-admin="${session['perfilUsuario'] == 'ADMIN'}">
+        <table class="data-table" id="tabela-consultas" data-perfil="${session['perfilUsuario']}">
             <thead>
                 <tr>
                     <th>Data</th>
                     <th>Paciente</th>
                     <th>Médico</th>
+                    <th>Situação</th>
                     <th class="th-actions">Ações</th>
                 </tr>
             </thead>
@@ -36,10 +39,13 @@
                     </td>
                     <td>${c.paciente?.nome ?: 'Não informado'}</td>
                     <td>${c.medico?.nome ?: 'Não informado'}</td>
+                    <td><span class="badge-situacao ${c.cssSituacao()}">${c.rotuloSituacao()}</span></td>
                     <td>
                         <div class="row-actions">
                             <a href="@{Consultas.detalhar(c.id)}" class="btn btn-sm btn-secondary">Detalhar</a>
+                            #{if session['perfilUsuario'] != 'MEDICO' && c.agendada}
                             <a href="@{Consultas.editar(c.id)}" class="btn btn-sm btn-secondary">Editar</a>
+                            #{/if}
                             #{if session['perfilUsuario'] == 'ADMIN'}
                             <a href="@{Consultas.remover(c.id)}" class="btn btn-sm btn-danger"
                                onclick="return confirm('Remover esta consulta?')">Remover</a>
@@ -49,7 +55,7 @@
                 </tr>
             #{/list}
             #{else}
-                <tr><td colspan="4" class="empty">Nenhuma consulta encontrada.</td></tr>
+                <tr><td colspan="5" class="empty">Nenhuma consulta encontrada.</td></tr>
             #{/else}
             </tbody>
         </table>
@@ -59,7 +65,10 @@
 #{set 'moreScripts'}
 <script type="text/javascript">
 $(document).ready(function() {
-	var ehAdmin = $("#tabela-consultas").attr("data-admin") === "true";
+	var perfil = $("#tabela-consultas").attr("data-perfil");
+	var ehAdmin = perfil === "ADMIN";
+	var ehMedico = perfil === "MEDICO";
+
 	$("form.toolbar").submit(function(e) {
 		e.preventDefault();
 		$.ajax({
@@ -71,15 +80,17 @@ $(document).ready(function() {
 				$tbody.empty();
 
 				if (data.length === 0) {
-					$tbody.append('<tr><td colspan="4" class="empty">Nenhuma consulta encontrada.</td></tr>');
+					$tbody.append('<tr><td colspan="5" class="empty">Nenhuma consulta encontrada.</td></tr>');
 					return;
 				}
 
 				$.each(data, function(i, c) {
 					var $acoes = $('<div class="row-actions">')
-						.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/detalhar?id=' + c.id).text('Detalhar'))
-						.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/editar?id=' + c.id).text('Editar'));
+						.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/detalhar?id=' + c.id).text('Detalhar'));
 
+					if (!ehMedico && c.agendada) {
+						$acoes.append($('<a class="btn btn-sm btn-secondary">').attr('href', '/Consultas/editar?id=' + c.id).text('Editar'));
+					}
 					if (ehAdmin) {
 						$acoes.append($('<a class="btn btn-sm btn-danger">')
 							.attr('href', '/Consultas/remover?id=' + c.id).text('Remover')
@@ -92,6 +103,7 @@ $(document).ready(function() {
 							.append($('<span class="cell-sub">').text(c.horario)))
 						.append($('<td>').text(c.paciente))
 						.append($('<td>').text(c.medico))
+						.append($('<td>').append($('<span class="badge-situacao">').addClass(c.situacaoCss).text(c.situacao)))
 						.append($('<td>').append($acoes)));
 				});
 			}

@@ -1,0 +1,27 @@
+#{extends 'main.html' /}
+#{set title:'InovaMed - Minha agenda' /}
+
+<div class="page-header">
+    <div>
+        <h1>Minha agenda</h1>
+        <p>Olá, ${session['usuarioNome']}. Você tem <strong>${consultasHoje.size()}</strong> consulta(s) hoje.</p>
+    </div>
+</div>
+
+#{if pendentes}
+<div class="data-panel mb-4">
+    <h2 class="section-title">Pendentes de conclusão</h2>
+    <p class="section-subtitle">Consultas de dias anteriores que ainda não foram concluídas.</p>
+    #{tabelaConsultas consultas:pendentes, vazio:'Nenhuma consulta pendente.' /}
+</div>
+#{/if}
+
+<div class="data-panel mb-4">
+    <h2 class="section-title">Hoje</h2>
+    #{tabelaConsultas consultas:consultasHoje, vazio:'Nenhuma consulta agendada para hoje.' /}
+</div>
+
+<div class="data-panel">
+    <h2 class="section-title">Próximas consultas</h2>
+    #{tabelaConsultas consultas:proximas, vazio:'Nenhuma consulta futura agendada.' /}
+</div>

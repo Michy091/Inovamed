@@ -783,3 +783,15 @@ a:focus-visible,
 /* Tabelas rolam na horizontal em telas pequenas, sem quebrar o conteúdo */
 .data-table { min-width: 560px; }
 .data-table td { white-space: nowrap; }
+/* Situação da consulta */
+.badge-situacao{
+  display:inline-block;
+  padding:.2rem .65rem;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+.badge-agendada{ background:var(--mint); color:var(--teal-deep); }
+.badge-concluida{ background:#DDF3E4; color:#1E6B3A; }
+.badge-cancelada{ background:var(--danger-bg); color:var(--danger); }

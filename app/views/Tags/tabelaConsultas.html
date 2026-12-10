@@ -1,0 +1,32 @@
+<div class="table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Paciente</th>
+                <th>Situação</th>
+                <th class="th-actions">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        #{list items:_consultas, as:'c'}
+            <tr>
+                <td>
+                    <span class="cell-main">${c.data?.format('dd/MM/yyyy') ?: 'Não informada'}</span>
+                    <span class="cell-sub">${c.horario}</span>
+                </td>
+                <td>${c.paciente?.nome ?: 'Não informado'}</td>
+                <td><span class="badge-situacao ${c.cssSituacao()}">${c.rotuloSituacao()}</span></td>
+                <td>
+                    <div class="row-actions">
+                        <a href="@{Consultas.detalhar(c.id)}" class="btn btn-sm btn-primary">#{if c.agendada}Atender#{/if}#{else}Detalhar#{/else}</a>
+                    </div>
+                </td>
+            </tr>
+        #{/list}
+        #{else}
+            <tr><td colspan="4" class="empty">${_vazio}</td></tr>
+        #{/else}
+        </tbody>
+    </table>
+</div>
