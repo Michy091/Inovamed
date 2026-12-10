@@ -25,7 +25,7 @@
         <label class="form-label">Paciente</label>
 
         <select name="consulta.paciente.id" class="form-select">
-
+            <option value="">Selecione o paciente...</option>
             #{list items:pacientes, as:'p'}
 
                 <option value="${p.id}" ${p.id == c.paciente?.id ? 'selected' : ''}>
@@ -51,7 +51,7 @@
         <label class="form-label">Médico</label>
 
         <select name="consulta.medico.id" class="form-select">
-
+                       <option value="">Selecione o médico...</option>
             #{list items:medicos, as:'m'}
 
                 <option value="${m.id}" ${m.id == c.medico?.id ? 'selected' : ''}>
