@@ -26,19 +26,22 @@ public class Seguranca extends Controller {
 		}
 	}
 
-	// AUTORIZAÇÃO (médico só acessa as próprias consultas)
+	// AUTORIZAÇÃO (médico só acessa a agenda e as próprias consultas)
 	@Before
 	static void verificarMedico() {
-		String perfil = session.get("perfilUsuario");
-		if (Perfil.MEDICO.name().equals(perfil)) {
-			boolean consultas = "Consultas".equals(request.controller);
-			String acao = request.actionMethod;
-			boolean permitida = consultas
-				&& ("listar".equals(acao) || "detalhar".equals(acao) || "concluir".equals(acao) || "listarAjax".equals(acao));
-			if (!permitida) {
-				forbidden("Médicos têm acesso apenas às suas consultas");
-			}
+		if (!Perfil.MEDICO.name().equals(session.get("perfilUsuario"))) {
+			return;
+		}
+		String controller = request.controller;
+		String acao = request.actionMethod;
+
+		boolean consultasPermitidas = "Consultas".equals(controller)
+			&& ("agenda".equals(acao) || "listar".equals(acao) || "listarAjax".equals(acao)
+				|| "detalhar".equals(acao) || "concluir".equals(acao));
+		boolean home = "Application".equals(controller) && "index".equals(acao);
+
+		if (!consultasPermitidas && !home) {
+			forbidden("Médicos têm acesso apenas às suas consultas");
 		}
 	}
-
 }
