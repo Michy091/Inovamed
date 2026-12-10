@@ -11,22 +11,20 @@ public class Logins extends Controller{
 	}
 
 	public static void logar(String login, String senha) {
-		play.Logger.info("LOGIN 1: tentativa de '%s'", login);
 		checkAuthenticity();
-		play.Logger.info("LOGIN 2: token ok");
-		session.clear();
+		session.remove("usuarioLogado", "usuarioNome", "perfilUsuario", "medicoId");
 
+		// 1) admin e atendente (tabela Usuario)
 		Usuario usuario = Usuario.autenticar(login, senha);
-		play.Logger.info("LOGIN 3: usuario = %s", usuario);
 		if (usuario != null) {
 			session.put("usuarioLogado", usuario.login);
 			session.put("usuarioNome", usuario.nome);
 			session.put("perfilUsuario", usuario.perfil.name());
-			play.Logger.info("LOGIN 4: sessao gravada = %s", session.get("usuarioLogado"));
 			flash.success("Login realizado com sucesso");
 			Consultas.listar(null);
 		}
 
+		// 2) médico
 		Medico medico = Medico.obterUsuario(login, senha);
 		if (medico == null) {
 			flash.error("Usuário ou senha inválido. Tente novamente!");
