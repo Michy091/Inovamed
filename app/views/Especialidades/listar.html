@@ -37,8 +37,7 @@
                     <td>
                         <div class="row-actions">
                             <a href="@{Especialidades.editar(d.id)}" class="btn btn-sm btn-secondary">Editar</a>
-                            <a href="@{Especialidades.remover(d.id)}" class="btn btn-sm btn-danger"
-                               onclick="return confirm('Remover esta especialidade?')">Remover</a>
+                                                        #{botaoRemover url:'/especialidades/remover', id:d.id, mensagem:'Remover esta especialidade?' /}
                         </div>
                     </td>
                     #{/if}

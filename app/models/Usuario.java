@@ -1,13 +1,11 @@
 package models;
 
-import java.security.MessageDigest;
-import java.util.UUID;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 
+import Security.Senhas;
 import play.data.validation.Required;
 import play.db.jpa.Model;
 
@@ -21,8 +19,8 @@ public class Usuario extends Model {
 	@Column(unique = true)
 	public String login;
 
+	/** Hash PBKDF2 (ver Security.Senhas). Nunca guarda a senha pura. */
 	public String senha;
-	public String salt;
 
 	@Enumerated(EnumType.STRING)
 	public Perfil perfil;
@@ -43,8 +41,7 @@ public class Usuario extends Model {
 	}
 
 	public void definirSenha(String senhaPura) {
-		this.salt = UUID.randomUUID().toString();
-		this.senha = hash(senhaPura, this.salt);
+		this.senha = Senhas.gerar(senhaPura);
 	}
 
 	public static Usuario autenticar(String login, String senhaPura) {
@@ -55,22 +52,6 @@ public class Usuario extends Model {
 		if (u == null) {
 			return null;
 		}
-		boolean confere = MessageDigest.isEqual(
-			u.senha.getBytes(), hash(senhaPura, u.salt).getBytes());
-		return confere ? u : null;
-	}
-
-	public static String hash(String senhaPura, String salt) {
-		try {
-			MessageDigest md = MessageDigest.getInstance("SHA-256");
-			byte[] digest = md.digest((salt + senhaPura).getBytes("UTF-8"));
-			StringBuilder sb = new StringBuilder();
-			for (byte b : digest) {
-				sb.append(String.format("%02x", b));
-			}
-			return sb.toString();
-		} catch (Exception e) {
-			throw new RuntimeException(e);
-		}
+		return Senhas.conferir(senhaPura, u.senha) ? u : null;
 	}
 }

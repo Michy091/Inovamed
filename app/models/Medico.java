@@ -1,15 +1,16 @@
 package models;
 
 import java.util.Date;
-import java.security.MessageDigest;
-import java.util.UUID;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.persistence.ManyToOne;
 
+import Security.Senhas;
 import play.data.binding.As;
+import play.data.binding.NoBinding;
 import play.data.validation.Match;
 import play.data.validation.MaxSize;
 import play.data.validation.Required;
@@ -30,14 +31,16 @@ public class Medico extends Model{
 	@ManyToOne
 	public Especialidade especialidade;
 	
+	@NoBinding
 	@Enumerated(EnumType.STRING)
 	public Status status;
 	
 	@Column(unique = true)
 	public String login;
+	/** Na criação chega pelo formulário em texto puro e é trocada pelo hash em definirSenha(). */
 	public String senha;
-	public String salt;
 
+	@NoBinding
 	@Enumerated(EnumType.STRING)
 	public Perfil perfil;
 	
@@ -45,9 +48,9 @@ public class Medico extends Model{
 		this.status = Status.ATIVO;
 		this.perfil = Perfil.MEDICO;
 	}
+
 	public void definirSenha(String senhaPura) {
-		this.salt = UUID.randomUUID().toString();
-		this.senha = Usuario.hash(senhaPura, this.salt);
+		this.senha = Senhas.gerar(senhaPura);
 	}
 
 	public static Medico obterUsuario(String login, String senhaPura) {
@@ -58,8 +61,6 @@ public class Medico extends Model{
 		if (m == null || m.senha == null) {
 			return null;
 		}
-		boolean confere = MessageDigest.isEqual(
-			m.senha.getBytes(), Usuario.hash(senhaPura, m.salt).getBytes());
-		return confere ? m : null;
+		return Senhas.conferir(senhaPura, m.senha) ? m : null;
 	}
 }

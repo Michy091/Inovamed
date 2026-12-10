@@ -8,6 +8,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.persistence.ManyToOne;
 
+import play.data.binding.NoBinding;
 import play.data.validation.Match;
 import play.data.validation.MaxSize;
 import play.data.validation.Required;
@@ -30,13 +31,16 @@ public class Consulta extends Model {
 	@Required(message = "Informe o horário da consulta")
 	@Match(value = "^([01]\\d|2[0-3]):[0-5]\\d$", message = "Horário inválido. Use o formato hh:mm (ex.: 14:30)")
 	public String horario;
-
+	
+	@NoBinding
 	@Enumerated(EnumType.STRING)
 	public Status status;
-
+	
+	@NoBinding
 	@Enumerated(EnumType.STRING)
 	public SituacaoConsulta situacao;
-
+	
+	@NoBinding
 	@Column(length = 2000)
 	@MaxSize(value = 2000, message = "As observações devem ter no máximo 2000 caracteres")
 	public String observacoes;

@@ -10,10 +10,27 @@ public class Seguranca extends Controller {
 	// AUTENTICAÇÃO
 	@Before
 	static void auth() {
+		play.Logger.info("AUTH: %s %s, usuarioLogado = %s", request.method, request.path, session.get("usuarioLogado"));
 		if (!session.contains("usuarioLogado")) {
 			flash.error("Restrito para usuários autenticados!");
 			Logins.form();
 		}
+	}
+
+	// PROTEÇÃO CSRF: toda ação que altera dados só aceita POST com token válido.
+	// priority = 10 para rodar depois do auth() (prioridade padrão 0).
+	@Before(priority = 30)
+	static void protegerContraCsrf() {
+		String acao = request.actionMethod;
+		boolean alteraDados = "salvar".equals(acao) || "remover".equals(acao)
+			|| "cancelar".equals(acao) || "concluir".equals(acao);
+		if (!alteraDados) {
+			return;
+		}
+		if (!"POST".equals(request.method)) {
+			forbidden("Esta operação só é permitida via POST");
+		}
+		checkAuthenticity();
 	}
 
 	// AUTORIZAÇÃO (administrador)

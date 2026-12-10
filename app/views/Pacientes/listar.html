@@ -37,8 +37,7 @@
                             <a href="@{Pacientes.detalhar(p.id)}" class="btn btn-sm btn-secondary">Detalhar</a>
                             <a href="@{Pacientes.editar(p.id)}" class="btn btn-sm btn-secondary">Editar</a>
                             #{if session['perfilUsuario'] == 'ADMIN'}
-                            <a href="@{Pacientes.remover(p.id)}" class="btn btn-sm btn-danger"
-                               onclick="return confirm('Remover este paciente?')">Remover</a>
+                             #{botaoRemover url:'/pacientes/remover', id:p.id, mensagem:'Remover este paciente?' /}
                             #{/if}
                         </div>
                     </td>

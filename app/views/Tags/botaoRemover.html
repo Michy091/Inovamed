@@ -1,0 +1,6 @@
+<form action="${_url}" method="post" class="d-inline">
+    #{authenticityToken /}
+    <input type="hidden" name="id" value="${_id}" />
+    <button type="submit" class="btn btn-sm btn-danger"
+            onclick="return confirm('${_mensagem}')">Remover</button>
+</form>

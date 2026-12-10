@@ -21,6 +21,7 @@
 
 #{if session['perfilUsuario'] == 'MEDICO' && consulta.agendada}
 <form action="@{Consultas.concluir}" method="post" class="col-md-8 mt-4">
+#{authenticityToken /}
 	<input type="hidden" name="id" value="${consulta.id}" />
 	<label class="form-label" for="observacoes">Observações do atendimento (opcional)</label>
 	<textarea id="observacoes" name="observacoes" rows="5" maxlength="2000" class="form-control"
@@ -39,6 +40,7 @@
 	#{elseif consulta.agendada}
 		<a href="@{Consultas.editar(consulta.id)}" class="btn btn-secondary">Editar</a>
 		<form action="@{Consultas.cancelar}" method="post" class="d-inline">
+		#{authenticityToken /}
 			<input type="hidden" name="id" value="${consulta.id}" />
 			<button type="submit" class="btn btn-danger"
 			        onclick="return confirm('Cancelar esta consulta?')">Cancelar consulta</button>

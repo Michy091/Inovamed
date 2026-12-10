@@ -7,6 +7,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 
 import play.data.binding.As;
+import play.data.binding.NoBinding;
 import play.data.validation.Match;
 import play.data.validation.MaxSize;
 import play.data.validation.Required;
@@ -21,7 +22,8 @@ public class Paciente extends Model {
 	@Match(value = "^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$", message = "CPF inválido. Use o formato 000.000.000-00")
 	@MaxSize(value = 14, message = "O CPF deve ter no máximo 14 caracteres")
 	public String cpf;	public String telefone;
-
+	
+	@NoBinding
 	@Enumerated(EnumType.STRING)
 	public Status status;
 
